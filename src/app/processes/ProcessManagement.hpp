@@ -6,6 +6,7 @@
 #include <mutex>
 #include <atomic>
 #include <semaphore.h>
+#include <sys/types.h>
 
 class ProcessManagement
 {
@@ -15,7 +16,7 @@ class ProcessManagement
 public:
     ProcessManagement();
     ~ProcessManagement();
-    bool submitToQueue(std::unique_ptr<Task> task);
+    pid_t submitToQueue(std::unique_ptr<Task> task);
     void executeTask();
 
 private:

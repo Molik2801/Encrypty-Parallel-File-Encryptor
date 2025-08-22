@@ -28,7 +28,9 @@ int executeCryption(const std::string& taskData) {
     }
     std::time_t t = std::time(nullptr);
     std::tm* now = std::localtime(&t);
-    std::cout << "Exiting the encryption/decryption at: " << std::put_time(now, "%Y-%m-%d %H:%M:%S") << std::endl;
+    std::string x = "encryption";
+    if(task.action == Action::DECRYPT)x = "decryption";
+    std::cout << "Exiting the "<<x<<" at: " << std::put_time(now, "%Y-%m-%d %H:%M:%S") << std::endl;
     
     return 0;
 }

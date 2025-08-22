@@ -1,3 +1,4 @@
+#define _XOPEN_SOURCE 700
 #include <iostream>
 #include "ProcessManagement.hpp"
 #include <unistd.h>
@@ -8,6 +9,7 @@
 #include <sys/mman.h>
 #include <atomic>
 #include <semaphore.h>
+#include <sys/types.h>
 
 ProcessManagement::ProcessManagement() {
     sem_t* itemsSemaphore = sem_open("/items_semaphore", O_CREAT, 0666, 0);
@@ -25,7 +27,7 @@ ProcessManagement::~ProcessManagement() {
     shm_unlink(SHM_NAME);
 }
 
-bool ProcessManagement::submitToQueue(std::unique_ptr<Task> task) {
+pid_t ProcessManagement::submitToQueue(std::unique_ptr<Task> task) {
     sem_wait(emptySlotsSemaphore);
     std::unique_lock<std::mutex> lock(queueLock);
 
@@ -45,7 +47,7 @@ bool ProcessManagement::submitToQueue(std::unique_ptr<Task> task) {
         executeTask();
         exit(0);
     }
-    return true;
+    return pid;
 }
 
 void ProcessManagement::executeTask() {
